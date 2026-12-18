@@ -1,0 +1,76 @@
+# School Management API
+
+## About the Project
+
+School Management API is a REST API developed in Java and Spring Boot to manage students, classes and school enrollments.
+
+The project is currently under development and aims to apply software engineering principles, layered architecture and backend development best practices.
+
+## Technologies
+
+- Java 21
+- Spring Boot
+- Spring Web
+- Spring Data JPA
+- Hibernate
+- H2 Database
+- Maven
+- Postman
+- Git and GitHub
+
+## Architecture
+
+The project will follow a layered architecture:
+
+- Controller
+- Service
+- Repository
+- DTO
+- Entity
+
+## Current Features
+
+- Health check endpoint
+- JSON response using DTO
+- Initial application and database configuration
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/health | Check application availability |
+
+## Running the Application
+
+Navigate to the application directory:
+
+`cd school`
+
+Run the application using Maven Wrapper:
+
+`./mvnw spring-boot:run`
+
+Access the health check endpoint:
+
+`http://localhost:8080/api/health`
+
+## Future Improvements
+
+- Student registration and CRUD operations
+- Unique student enrollment numbers
+- Bean Validation
+- Global exception handling
+- Class management
+- School enrollment history
+- PostgreSQL integration
+- Automated tests
+
+## Author
+
+Warley Dias
+
+Java Backend Developer | Spring Boot | REST APIs
+
+## Project Status
+
+Under development.
