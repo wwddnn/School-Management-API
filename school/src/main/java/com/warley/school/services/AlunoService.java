@@ -6,8 +6,8 @@ import com.warley.school.repositories.AlunoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.PostMapping;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -29,6 +29,14 @@ public class AlunoService {
         entity = repository.save(entity);
 
         return new AlunoDTO(entity);
+    }
+
+    @Transactional(readOnly = true)
+    public List<AlunoDTO> findByAtivoTrue() {
+        List<Aluno> list = repository.findByAtivoTrue();
+        List<AlunoDTO> listDTO = list.stream().map(x -> new AlunoDTO(x)).toList();
+
+        return listDTO;
     }
 
 }
