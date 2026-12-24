@@ -41,4 +41,11 @@ public class AlunoController {
         return ResponseEntity.ok(dto);
     }
 
+    @PutMapping(value = "/{id}")
+    public ResponseEntity<AlunoDTO> update(@PathVariable Long id, @Valid @RequestBody AlunoDTO dto) {
+        dto = service.update(id, dto);
+
+        return ResponseEntity.ok(dto);
+    }
+
 }

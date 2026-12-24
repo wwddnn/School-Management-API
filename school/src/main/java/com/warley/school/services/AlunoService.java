@@ -46,5 +46,16 @@ public class AlunoService {
         return new AlunoDTO(entity);
     }
 
+    @Transactional
+    public AlunoDTO update(Long id, AlunoDTO dto) {
+        Aluno entity = repository.findByIdAndAtivoTrue(id).orElseThrow(()-> new ResourceNotFoundException("Aluno não encontrado para o id: " + id));
+
+        entity.setNome(dto.getNome());
+        entity.setDataNascimento(dto.getDataNascimento());
+        entity.setEmail(dto.getEmail());
+
+        return new AlunoDTO(entity);
+    }
+
 
 }
