@@ -57,5 +57,13 @@ public class AlunoService {
         return new AlunoDTO(entity);
     }
 
+    @Transactional
+    public void delete(Long id) {
+         Aluno entity = repository.findByIdAndAtivoTrue(id).orElseThrow(()-> new ResourceNotFoundException("Não foi possível encontrar o aluno para o id: " + id));
+            //utilizado dirty checking, sem precisar chamar o save()
+         entity.setAtivo(false);
+
+    }
+
 
 }
