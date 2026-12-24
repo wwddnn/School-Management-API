@@ -34,4 +34,11 @@ public class AlunoController {
         return ResponseEntity.ok(alunos);
     }
 
+    @GetMapping(value = "/{id}")
+    public ResponseEntity<AlunoDTO> findById(@PathVariable Long id) {
+        AlunoDTO dto = service.findById(id);
+
+        return ResponseEntity.ok(dto);
+    }
+
 }

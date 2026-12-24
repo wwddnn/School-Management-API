@@ -3,6 +3,7 @@ package com.warley.school.services;
 import com.warley.school.dto.AlunoDTO;
 import com.warley.school.entities.Aluno;
 import com.warley.school.repositories.AlunoRepository;
+import com.warley.school.services.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -38,5 +39,12 @@ public class AlunoService {
 
         return listDTO;
     }
+
+    @Transactional(readOnly = true)
+    public AlunoDTO findById(Long id) {
+        Aluno entity = repository.findByIdAndAtivoTrue(id).orElseThrow(() -> new ResourceNotFoundException("Aluno não encontrado para o id: " + id));
+        return new AlunoDTO(entity);
+    }
+
 
 }
