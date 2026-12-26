@@ -39,6 +39,12 @@ The project will follow a layered architecture:
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | /api/health | Check application availability |
+| POST | /api/alunos | Register a new student |
+| GET | /api/alunos | Retrieve all active students |
+| GET | /api/alunos/{id} | Retrieve an active student by ID |
+| PUT | /api/alunos/{id} | Update an active student's name, date of birth and email |
+| DELETE | /api/alunos/{id} | Soft-delete a student by setting the active status to false |
+
 
 ## Running the Application
 
