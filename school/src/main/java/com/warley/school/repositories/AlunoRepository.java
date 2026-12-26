@@ -13,4 +13,9 @@ public interface AlunoRepository extends JpaRepository<Aluno, Long> {
     List<Aluno> findByAtivoTrue();
 
     Optional<Aluno> findByIdAndAtivoTrue(Long id);
+
+    boolean existsByEmailAndIdNot(String email, Long id);
+
+    boolean existsByEmail(String email);
+
 }
