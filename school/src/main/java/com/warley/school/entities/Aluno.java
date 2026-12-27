@@ -17,6 +17,7 @@ public class Aluno {
     private String nome;
     @Column(nullable = false)
     private LocalDate dataNascimento;
+    @Column(unique = true, nullable = true)
     private String email; //é opcional
     @Column(nullable = false)
     private Boolean ativo;
