@@ -3,6 +3,7 @@ package com.warley.school.services;
 import com.warley.school.dto.AlunoDTO;
 import com.warley.school.entities.Aluno;
 import com.warley.school.repositories.AlunoRepository;
+import com.warley.school.services.exceptions.DuplicateEmailException;
 import com.warley.school.services.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -25,7 +26,13 @@ public class AlunoService {
         entity.setMatricula(UUID.randomUUID().toString());
         entity.setNome(dto.getNome());
         entity.setDataNascimento(dto.getDataNascimento());
-        entity.setEmail(normalizeEmail(dto.getEmail()));
+
+        String email = normalizeEmail(dto.getEmail());
+        if (email != null && repository.existsByEmail(email)) {
+                throw new DuplicateEmailException("Já existe um aluno cadastrado com o email: " + email);
+        };
+        entity.setEmail(email);
+
         entity.setAtivo(true);
 
         entity = repository.save(entity);
