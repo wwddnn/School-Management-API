@@ -58,9 +58,14 @@ public class AlunoService {
     public AlunoDTO update(Long id, AlunoDTO dto) {
         Aluno entity = repository.findByIdAndAtivoTrue(id).orElseThrow(()-> new ResourceNotFoundException("Aluno não encontrado para o id: " + id));
 
+        String email = normalizeEmail(dto.getEmail());
+        if(email != null && repository.existsByEmailAndIdNot(email, id)) {
+            throw new DuplicateEmailException("Já existe um aluno cadastrado com o email: " + email);
+        }
+        entity.setEmail(email);
+
         entity.setNome(dto.getNome());
         entity.setDataNascimento(dto.getDataNascimento());
-        entity.setEmail(normalizeEmail(dto.getEmail()));
 
         return new AlunoDTO(entity);
     }
