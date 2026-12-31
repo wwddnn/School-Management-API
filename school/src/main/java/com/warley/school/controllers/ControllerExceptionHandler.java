@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -29,7 +30,7 @@ public class ControllerExceptionHandler {
 
     @ExceptionHandler(DuplicateEmailException.class)
     public ResponseEntity<CustomErrorDTO> handleDuplicateEmail(DuplicateEmailException e, HttpServletRequest request) {
-        HttpStatus status = HttpStatus.CONFLICT;
+        HttpStatus status = HttpStatus.CONFLICT; //409
         CustomErrorDTO dto = new CustomErrorDTO(Instant.now(), status.value(), e.getMessage(), request.getRequestURI());
 
         return ResponseEntity.status(status).body(dto);
@@ -38,7 +39,7 @@ public class ControllerExceptionHandler {
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<CustomErrorDTO> handleDataIntegrityViolation(DataIntegrityViolationException e, HttpServletRequest request) {
-        HttpStatus status = HttpStatus.CONFLICT;
+        HttpStatus status = HttpStatus.CONFLICT; //409
         String message = "Operação não permitida por conflito de integridade nos dados";
         CustomErrorDTO dto = new CustomErrorDTO(Instant.now(), status.value(),message, request.getRequestURI());
 
@@ -54,6 +55,16 @@ public class ControllerExceptionHandler {
         for(FieldError fieldError : e.getBindingResult().getFieldErrors()) {
             dto.addError(fieldError.getField(), fieldError.getDefaultMessage());
         }
+
+        return ResponseEntity.status(status).body(dto);
+
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<CustomErrorDTO> handleMessageNotReadable(HttpServletRequest request) {
+        HttpStatus status = HttpStatus.BAD_REQUEST; //400
+        CustomErrorDTO dto = new CustomErrorDTO(Instant.now(), status.value(),
+                "Corpo da requisição inválido ou mal formulado", request.getRequestURI());
 
         return ResponseEntity.status(status).body(dto);
 
