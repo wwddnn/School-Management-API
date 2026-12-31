@@ -45,6 +45,51 @@ The project will follow a layered architecture:
 | PUT | /api/alunos/{id} | Update an active student's name, date of birth and email |
 | DELETE | /api/alunos/{id} | Soft-delete a student by setting the active status to false |
 
+## Global Exception Handling
+
+The API implements centralized exception handling using Spring Boot's `@ControllerAdvice` and `@ExceptionHandler`.
+
+### Features
+
+- Standardized JSON error responses.
+- Custom Bean Validation error messages.
+- Field-level validation errors.
+- Malformed request body handling.
+- Resource not found handling.
+- Duplicate email conflict handling.
+- Database integrity violation handling.
+- Protection against internal exception information disclosure.
+- Defensive copying of validation error collections.
+
+### HTTP Error Status Codes
+
+| Status Code | Description |
+|---|---|
+| 400 Bad Request | Invalid or malformed request body |
+| 404 Not Found | Student not found or inactive |
+| 409 Conflict | Duplicate email or data integrity conflict |
+| 422 Unprocessable Content | Bean Validation failure |
+
+### Validation Error Response Example
+
+```json
+{
+    "timestamp": "2026-12-31T12:00:00Z",
+    "status": 422,
+    "error": "Dados inválidos",
+    "path": "/api/alunos",
+    "errors": [
+        {
+            "fieldName": "nome",
+            "message": "O nome é obrigatório"
+        }
+    ]
+}
+```
+
+### Regression Testing
+
+Manual regression tests were performed using Postman and H2 Database to verify that existing API functionality and business rules remained consistent after the exception handling refactoring.
 
 ## Running the Application
 
