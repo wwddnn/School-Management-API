@@ -2,18 +2,17 @@ package com.warley.school.dto;
 
 import java.time.Instant;
 
-//classe que exibe dados sobre o erro para o tratamento
-public class ErrorDTO {
+public class CustomErrorDTO {
 
     private Instant timestamp;
     private Integer status;
     private String error;
     private String path;
 
-    public ErrorDTO() {
+    public CustomErrorDTO() {
     }
 
-    public ErrorDTO(Instant timestamp, Integer status, String error, String path) {
+    public CustomErrorDTO(Instant timestamp, Integer status, String error, String path) {
         this.timestamp = timestamp;
         this.status = status;
         this.error = error;

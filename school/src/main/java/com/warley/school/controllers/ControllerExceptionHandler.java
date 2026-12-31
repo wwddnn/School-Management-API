@@ -1,7 +1,7 @@
 package com.warley.school.controllers;
 
-import com.warley.school.dto.ErrorDTO;
-import com.warley.school.dto.ValidationErrorDTO;
+import com.warley.school.dto.CustomErrorDTO;
+import com.warley.school.dto.ValidationCustomErrorDTO;
 import com.warley.school.services.exceptions.DuplicateEmailException;
 import com.warley.school.services.exceptions.ResourceNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -19,37 +19,37 @@ import java.time.Instant;
 public class ControllerExceptionHandler {
 
     @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<ErrorDTO> handleResourceNotFound(ResourceNotFoundException e, HttpServletRequest request) {
+    public ResponseEntity<CustomErrorDTO> handleResourceNotFound(ResourceNotFoundException e, HttpServletRequest request) {
         HttpStatus status = HttpStatus.NOT_FOUND; //Resource not found
-        ErrorDTO dto = new ErrorDTO(Instant.now(), status.value(), e.getMessage(), request.getRequestURI());
+        CustomErrorDTO dto = new CustomErrorDTO(Instant.now(), status.value(), e.getMessage(), request.getRequestURI());
 
         return ResponseEntity.status(status).body(dto);
 
     }
 
     @ExceptionHandler(DuplicateEmailException.class)
-    public ResponseEntity<ErrorDTO> handleDuplicateEmail(DuplicateEmailException e, HttpServletRequest request) {
+    public ResponseEntity<CustomErrorDTO> handleDuplicateEmail(DuplicateEmailException e, HttpServletRequest request) {
         HttpStatus status = HttpStatus.CONFLICT;
-        ErrorDTO dto = new ErrorDTO(Instant.now(), status.value(), e.getMessage(), request.getRequestURI());
+        CustomErrorDTO dto = new CustomErrorDTO(Instant.now(), status.value(), e.getMessage(), request.getRequestURI());
 
         return ResponseEntity.status(status).body(dto);
 
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity<ErrorDTO> handleDataIntegrityViolation(DataIntegrityViolationException e, HttpServletRequest request) {
+    public ResponseEntity<CustomErrorDTO> handleDataIntegrityViolation(DataIntegrityViolationException e, HttpServletRequest request) {
         HttpStatus status = HttpStatus.CONFLICT;
         String message = "Operação não permitida por conflito de integridade nos dados";
-        ErrorDTO dto = new ErrorDTO(Instant.now(), status.value(),message, request.getRequestURI());
+        CustomErrorDTO dto = new CustomErrorDTO(Instant.now(), status.value(),message, request.getRequestURI());
 
         return ResponseEntity.status(status).body(dto);
 
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErrorDTO> handleMethodArgumentNotValid(MethodArgumentNotValidException e, HttpServletRequest request) {
+    public ResponseEntity<CustomErrorDTO> handleMethodArgumentNotValid(MethodArgumentNotValidException e, HttpServletRequest request) {
         HttpStatus status = HttpStatus.UNPROCESSABLE_ENTITY; //422
-        ValidationErrorDTO dto = new ValidationErrorDTO(Instant.now(), status.value(),"Dados inválidos", request.getRequestURI());
+        ValidationCustomErrorDTO dto = new ValidationCustomErrorDTO(Instant.now(), status.value(),"Dados inválidos", request.getRequestURI());
 
         for(FieldError fieldError : e.getBindingResult().getFieldErrors()) {
             dto.addError(fieldError.getField(), fieldError.getDefaultMessage());
