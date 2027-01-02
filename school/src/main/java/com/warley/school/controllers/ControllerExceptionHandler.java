@@ -2,6 +2,7 @@ package com.warley.school.controllers;
 
 import com.warley.school.dto.CustomErrorDTO;
 import com.warley.school.dto.ValidationCustomErrorDTO;
+import com.warley.school.services.exceptions.DuplicateCodigoException;
 import com.warley.school.services.exceptions.DuplicateEmailException;
 import com.warley.school.services.exceptions.ResourceNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -65,6 +66,15 @@ public class ControllerExceptionHandler {
         HttpStatus status = HttpStatus.BAD_REQUEST; //400
         CustomErrorDTO dto = new CustomErrorDTO(Instant.now(), status.value(),
                 "Corpo da requisição inválido ou mal formulado", request.getRequestURI());
+
+        return ResponseEntity.status(status).body(dto);
+
+    }
+
+    @ExceptionHandler(DuplicateCodigoException.class)
+    public ResponseEntity<CustomErrorDTO> handleDuplicateCodigo(DuplicateCodigoException e, HttpServletRequest request) {
+        HttpStatus status = HttpStatus.CONFLICT; //409
+        CustomErrorDTO dto = new CustomErrorDTO(Instant.now(), status.value(), e.getMessage(), request.getRequestURI());
 
         return ResponseEntity.status(status).body(dto);
 
